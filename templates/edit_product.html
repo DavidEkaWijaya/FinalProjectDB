@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>Edit Produk</h1></div>
+<form method="post" class="panel form-grid">
+<div><label>Nama produk</label><input name="name" value="{{ item.product_name }}" required></div>
+<div><label>Kategori</label><select name="category">{% for c in categories %}<option value="{{ c.id_category }}" {% if c.id_category==item.id_category %}selected{% endif %}>{{ c.category_name }}</option>{% endfor %}</select></div>
+<div><label>Harga</label><input type="number" name="price" step="0.01" value="{{ item.selling_price }}" required></div>
+<button>Simpan perubahan</button><a class="btn secondary" href="{{ url_for('products') }}">Batal</a></form>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>Aturan Diskon Expired</h1><p class="muted">Diskon diterapkan otomatis ketika transaksi dilakukan.</p></div>
+<div class="panel"><form method="post" class="form-grid">
+<div><label>Produk</label><select name="product" required>{% for p in products %}<option value="{{ p.id_product }}">{{ p.product_name }}</option>{% endfor %}</select></div>
+<div><label>Minimal hari tersisa</label><input type="number" name="min_days" min="0" required></div>
+<div><label>Maksimal hari tersisa</label><input type="number" name="max_days" min="0" required></div>
+<div><label>Diskon (%)</label><input type="number" name="discount" min="0" max="100" step="0.01" required></div><button>Simpan aturan</button></form></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>Produk</th><th>Rentang hari</th><th>Diskon</th><th>Aksi</th></tr>
+{% for r in rows %}<tr><td>{{ r.product_name }}</td><td>{{ r.min_days }}–{{ r.max_days }} hari</td><td>{{ r.discount_percent }}%</td><td><form method="post" action="{{ url_for('delete_discount',item_id=r.id_rule) }}"><button class="danger">Hapus</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

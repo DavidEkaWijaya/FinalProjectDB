@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>Pembelian / Stok Masuk</h1><p class="muted">Setiap pembelian membuat batch baru dengan tanggal expired.</p></div>
+<div class="panel"><form method="post" class="form-grid">
+<div><label>Supplier</label><select name="supplier" required>{% for s in suppliers %}<option value="{{ s.id_supplier }}">{{ s.supplier_name }}</option>{% endfor %}</select></div>
+<div><label>Produk</label><select name="product" required>{% for p in products %}<option value="{{ p.id_product }}">{{ p.product_name }}</option>{% endfor %}</select></div>
+<div><label>Tanggal expired</label><input type="date" name="expiry" required></div>
+<div><label>Jumlah stok masuk</label><input type="number" name="quantity" min="1" required></div><button>Catat pembelian</button></form></div>
+<div class="panel"><h2>Riwayat pembelian</h2><div class="table-wrap"><table><tr><th>ID</th><th>Tanggal</th><th>Supplier</th><th>Dicatat oleh</th><th>Jumlah batch</th></tr>
+{% for r in rows %}<tr><td>{{ r.id_purchase }}</td><td>{{ r.purchase_date }}</td><td>{{ r.supplier_name }}</td><td>{{ r.username }}</td><td>{{ r.batch_count }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

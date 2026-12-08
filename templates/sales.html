@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>Penjualan / Kasir</h1><p class="muted">Batch terdekat expired ditampilkan lebih dahulu (FEFO).</p></div>
+<div class="panel"><h2>Transaksi baru</h2>
+{% if batches %}<form method="post" class="form-grid">
+<div class="wide"><label>Pilih produk dan batch</label><select name="batch" required>{% for b in batches %}
+<option value="{{ b.id_batch }}">{{ b.product_name }} · Batch #{{ b.id_batch }} · stok {{ b.remaining_stock }} · expired {{ b.expiry_date }} · diskon {{ b.discount_percent }}%</option>
+{% endfor %}</select></div><div><label>Jumlah</label><input type="number" name="quantity" min="1" required></div><button>Proses penjualan</button></form>
+{% else %}<p class="muted">Belum ada stok yang dapat dijual. Admin perlu mencatat pembelian terlebih dahulu.</p>{% endif %}
+</div>
+<div class="panel"><h2>20 transaksi terakhir</h2><div class="table-wrap"><table><tr><th>ID</th><th>Waktu</th><th>Kasir</th><th>Total</th></tr>
+{% for s in history %}<tr><td>#{{ s.id_sale }}</td><td>{{ s.sale_date }}</td><td>{{ s.username }}</td><td>Rp {{ "{:,.0f}".format(s.total) }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

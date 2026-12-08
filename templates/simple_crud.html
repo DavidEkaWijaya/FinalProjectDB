@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>{{ title }}</h1></div>
+<div class="panel"><form method="post" class="inline-form"><div><label>Nama kategori</label><input name="name" required></div><button>Tambah</button></form></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>ID</th><th>Nama</th><th>Aksi</th></tr>
+{% for r in rows %}<tr><td>{{ r.id_category }}</td><td>{{ r[field] }}</td><td><form method="post" action="{{ delete_base }}/{{ r.id_category }}/delete"><button class="danger">Hapus</button></form></td></tr>{% endfor %}
+</table></div></div>{% endblock %}

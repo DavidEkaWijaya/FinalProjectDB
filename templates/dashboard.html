@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-head"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><p class="muted">Ringkasan kondisi toko hari ini.</p></div></div>
+<div class="stats">
+<div class="stat"><span>Total produk</span><strong>{{ stats.products }}</strong></div>
+<div class="stat"><span>Total stok aktif</span><strong>{{ stats.stock }}</strong></div>
+<div class="stat warning"><span>Batch segera expired (7 hari)</span><strong>{{ stats.expiring }}</strong></div>
+<div class="stat"><span>Transaksi hari ini</span><strong>{{ stats.sales_today }}</strong></div>
+<div class="stat"><span>Omzet hari ini</span><strong>Rp {{ "{:,.0f}".format(stats.revenue or 0) }}</strong></div>
+</div>
+<section class="panel"><h2>Perhatian tanggal kedaluwarsa</h2>
+{% if batches %}<div class="table-wrap"><table><tr><th>Produk</th><th>Batch</th><th>Expired</th><th>Sisa hari</th><th>Stok</th></tr>
+{% for b in batches %}<tr><td>{{ b.product_name }}</td><td>#{{ b.id_batch }}</td><td>{{ b.expiry_date }}</td><td>{{ b.days_left }}</td><td>{{ b.remaining_stock }}</td></tr>{% endfor %}
+</table></div>{% else %}<p class="muted">Tidak ada batch yang mendekati expired.</p>{% endif %}
+</section>
+{% endblock %}

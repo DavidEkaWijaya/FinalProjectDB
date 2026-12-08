@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><h1>Stok per Batch</h1><p class="muted">Batch expired akan otomatis dinolkan ketika aplikasi diakses.</p></div>
+<div class="panel"><div class="table-wrap"><table><tr><th>Batch</th><th>Produk</th><th>Expired</th><th>Stok awal</th><th>Sisa stok</th><th>Status</th></tr>
+{% for b in rows %}<tr><td>#{{ b.id_batch }}</td><td>{{ b.product_name }}</td><td>{{ b.expiry_date }}</td><td>{{ b.initial_stock }}</td><td>{{ b.remaining_stock }}</td><td><span class="pill {% if b.status=='Expired' %}red{% elif b.status=='Segera expired' %}yellow{% else %}green{% endif %}">{{ b.status }}</span></td></tr>{% endfor %}
+</table></div></div>{% endblock %}
